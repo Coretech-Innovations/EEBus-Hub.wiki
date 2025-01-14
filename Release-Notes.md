@@ -2,6 +2,113 @@
 
 Find the latest release [here](https://www.coretech-innovations.com/products/eebushub)
 
+## v1.2.0
+
+Release date: 23/01/2025
+
+**Features**
+
+- [CEM] Implement latest sent heartbeat and latest received heartbeats from controllable systems.
+- [Event logger] implement logging for LPC events.
+- [MPC Usecase] Implement API to retrieve power measurements of remote entities via MPC use case (/cem/MpcMeasurementData)
+
+- [CEM] Initial implementation of LPP use case (actor Energy Guard only)
+- [UI] Color coding for the Controllable System LPC states on the diagram.
+- [LPC UI] Activate/Deactivate toggle of APCL implemented.
+
+- [Real Devices] Real devices strict filters are removed and are now categorized into device types
+- [CEM] LPC synchronization with OPEV use case limiting algorithm: Take into consideration the LPC limits of an EVSE when calculating OPEV current limits IF and ONLY IF the LPC limit is ACTIVE.
+- [LPC/LPP] Active power limit POST request will only consider 'active' parameter as required. Other parameters are optional if active is false.
+- [LPC/LPP] Active power limit POST/PATCH request for all devices will try to distribute the limit among the detected controllable systems.
+- [Engine] Terminating the process will attempt to close all connections gracefully first.
+
+- [EV] Add GET EV route.
+- [EV] Add configuration for discharging current.
+- [Engine] EEBUS-Hub Software update checker that alerts for new software update.
+- [UI] Added MPC devices data for every EVSE in chart.
+- [UI] Add form to get device type when added a new real generic device.
+- [UI] Add No available devices message when no available real devices.
+- [UI] Show popup when exceeding fuse limit.
+
+**Fixes**
+
+- [EVSE] Starting simulation with 5 uncontrollable devices still establishes an EEBUS connection of EVSE.
+- [EVSE] Panic usually occurs when deleting EVSEs.
+- [Simulator] Charging over fuse limit would sometimes fail to throw an error.
+- [EVSE] Limitation of maximum attached 2 EVs to a single EVSE.
+- [LPC] Fix CS accepting negative failsafe values.
+- [CEM] Fix starting the heartbeat recover the CEM from Error State.
+- [Internal] Fix missing unsubscription of some handlers from SPINE events.
+- [Controllable System] Fix isLimitActive set to true in state Unlimited/Autonomous and Unlimited/Controlled.
+- [Controllable System] Remove the value and duration from LoadControlLimitListData in states: Init, Failsafe, Unlimited/Auto, Unlimited/Cont.
+- [Simulator] Fix backend crashing sporadically upon muliple start/stop the simulation.
+- [EVSE] Fix MPC update values are always zero.
+- [MPC Usecase] Add missing scenario 3 for MPC monitored unit.
+- [Controllable System] Fix CS maintain its state from the latest run after starting simulation.
+
+- [EVSE] Connecting EV to EVSE was not error-handled.
+- [Controllable System] FCAPL gets accepted without the heartbeat in Init and Unlimited/Autonomous states.
+- [SHIP] Resolve panic error from the SHIP websocket module.
+- [LPC] Fix LoadControlLimit filtering to include limit direction 'consume'
+- [Controllable System] Handle data error if active is false and other values are nil
+- [CEM] Fix an issue where the CEM would cache the LPC request even if the request was rejected.
+- [CEM] Optimization of LPC write command to be sent with partial filter.
+- [EV] Update the EV current when the OPEV is disabled.
+- [EV] Fix not setting EV charging status after stopping the simulation when OPEV is disabled
+
+- [Engine] When stopping the heartbeat, the EVs sometimes charge and exceed the fuse limit.
+- [Controllable System] Controllable System should ignore value and time period with LPC deactivate command.
+- [Engine] Clear All and Reset CFG don't reset the error state and heartbeat state of CEM.
+- [CEM] fix panic error trying to send/clear error state while OPEV use case disabled.
+- [CEM] Clear all did not reset the use case handlers if any of them were disabled.
+- [Controllable System] fix APCL getting accepted when heartbeat disabled after 60 secs
+- [EEBUS] Reduce the excessive notify EEBUS messages from EV and EVSE.
+- [EV] Charging stops before detecting deactivated heartbeat
+- [EVSE] Fix panic occured upon editing the evse when the LPC use case is disabled
+
+- [EVSE] Fix not recovering from EVSE error state when stopping simulation.
+- [CEM] Fix panic on EnergyGuard GetConnectedNodes.
+- [Engine] Fix not starting the simulation when the active currents of UCDs are below the fuse limit.
+- [Certificates] Refactor creating and loading device certificates.
+- [EVSE] Fix not updating the failsafe values in EVSE configuration.
+- [EV] Update the EnergyGuardSatate API.
+- [Controllable System] Remove the ContractualPowerMax if the CS is not CEM.
+- [Engine] Fix EVId is always 0 upon doing Redo.
+- [EV] Fix not decreasing the battery capacity while discarging is enabled.
+- [CEM] Fix not updating the CEM configuration upon import.
+- [API] refactor GET /cem/mpcMeasurementData body format.
+- [CEM] Fix EnergyGuard OPEV panics with single-phased EVs on current calculations.
+- [Engine] Ensure uniqueness of service name for mDNS discovery.
+- [UI] Fix EnergyMeter Reading become 0 when starting simulation.
+- [UI] Show delete button in entity details.
+- [UI] Disabled Error state in CEM when OPEV is disabled.
+- [UI] Show pop-up with the error name already exists when edit EVSE with existing name in other EVSE.
+- [UI] Update Real EVSE and EV info.
+- [UI] Convert charged type from string to be number in edit EV.
+- [UI] Update state for charging and discharging in edit EV.
+- [UI] Update usecases availability when clear all.
+- [UI] Improve the classification for add devices tabs.
+
+**Known bugs**
+
+- Application performance troubles are often found on Windows.
+- Charging may not be stable if the simulation is overloaded.
+- Known bug when connecting/disconnecting EV from EVSE while the simulation is running. Temporary behavior is applied to disable such action.
+- EVSE Error state not working when CEM enters error state.
+
+**Archive checksum**
+
+| Archive | SHA-1 Checksum | 
+| -------- | ------------------- | 
+eebus-hub-darwin-amd64-v1.2.0.zip|9a36c99a78cbf3cb3b7cd69c2fa964f94341386c|
+eebus-hub-darwin-arm64-v1.2.0.zip|c7026603041851878b57daa500f57db37ec74ed6|
+eebus-hub-linux-amd64-v1.2.0.zip|6873694a2cc8a92f82f889fb60fa08596a1c75f5|
+eebus-hub-linux-arm64-v1.2.0.zip|2c11690663338d94051c05bb7a3d3948dfb5e928|
+eebus-hub-windows-amd64-v1.2.0.zip|ad58f39e95afa67498e9311b3fc3c37ab5cf3a96|
+eebus-hub-windows-arm64-v1.2.0.zip|0cc1df88abc6df246ba08a705d42a5b1d78e0ae4|
+
+***
+
 ## v1.1.3
 
 Release date: 13/11/2024
